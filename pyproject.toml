@@ -9,7 +9,8 @@ readme = "README.md"
 dynamic = ["version"]
 dependencies = [
     # "frappe~=16.0.0" # Installed and managed by bench.
-    "hijri-converter>=2.3.0",
+    # The author plans a breaking 3.0; ~= keeps 2.x (hijridate's changelog, 2.3.0).
+    "hijridate~=2.6",
 ]
 
 [build-system]

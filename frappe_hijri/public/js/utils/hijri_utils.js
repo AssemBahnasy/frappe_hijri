@@ -2,9 +2,9 @@
  * Hijri ↔ Gregorian conversion in the browser.
  *
  * Uses the same Umm al-Qura calendar as the server. The table of month starts
- * comes from hijri-converter through the boot info
+ * comes from hijridate through the boot info
  * (frappe_hijri.boot.get_umm_al_qura_table), and the lookups below mirror
- * hijri_converter.convert (Gregorian.to_hijri, Hijri.to_julian,
+ * hijridate.convert (Gregorian.to_hijri, Hijri.to_julian,
  * Hijri.month_length), so a date picked here is the date the server converts.
  *
  * Outside the table (before 1343-01-01 AH = 1924-08-01, from 1501-01-01 AH =
@@ -15,7 +15,7 @@
 
 window.frappe_hijri = window.frappe_hijri || {};
 window.frappe_hijri.hijri = (function () {
-	// Reduced Julian Day = Julian Day Number − 2400000 (hijri_converter.helpers.jdn_to_rjd)
+	// Reduced Julian Day = Julian Day Number − 2400000 (hijridate.helpers.jdn_to_rjd)
 	const RJD_OFFSET = 2400000;
 
 	/** The Umm al-Qura table from the boot info, or null when it is missing. */
@@ -33,7 +33,7 @@ window.frappe_hijri.hijri = (function () {
 
 	/**
 	 * Convert a Gregorian date to Hijri (Umm al-Qura, tabular outside its range).
-	 * Mirrors hijri_converter.convert.Gregorian.to_hijri.
+	 * Mirrors hijridate.convert.Gregorian.to_hijri.
 	 */
 	function gregorianToHijri(gy, gm, gd) {
 		const jd = gregorianToJdn(Number(gy), Number(gm), Number(gd));
@@ -64,7 +64,7 @@ window.frappe_hijri.hijri = (function () {
 
 	/**
 	 * Convert a Hijri date to Gregorian (Umm al-Qura, tabular outside its range).
-	 * Mirrors hijri_converter.convert.Hijri.to_julian and to_gregorian. A day past
+	 * Mirrors hijridate.convert.Hijri.to_julian and to_gregorian. A day past
 	 * the month's end is clamped to its last day, as api/hijri.py: hijri_to_gregorian does.
 	 */
 	function hijriToGregorian(hy, hm, hd) {

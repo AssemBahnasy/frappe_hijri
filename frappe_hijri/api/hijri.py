@@ -1,37 +1,6 @@
 import frappe
-from hijri_converter import Gregorian, Hijri
-
-# Hijri month names for the tabular fallback (index 0 unused)
-_MONTH_NAMES_EN = [
-	"",
-	"Muharram",
-	"Safar",
-	"Rabi' al-Awwal",
-	"Rabi' al-Thani",
-	"Jumada al-Ula",
-	"Jumada al-Akhirah",
-	"Rajab",
-	"Sha'ban",
-	"Ramadan",
-	"Shawwal",
-	"Dhu al-Qi'dah",
-	"Dhu al-Hijjah",
-]
-_MONTH_NAMES_AR = [
-	"",
-	"محرم",
-	"صفر",
-	"ربيع الأول",
-	"ربيع الثاني",
-	"جمادى الأولى",
-	"جمادى الآخرة",
-	"رجب",
-	"شعبان",
-	"رمضان",
-	"شوال",
-	"ذو القعدة",
-	"ذو الحجة",
-]
+from hijridate import Gregorian, Hijri
+from hijridate.locales import get_locale
 
 
 def _gregorian_to_hijri_tabular(year, month, day):
@@ -39,7 +8,7 @@ def _gregorian_to_hijri_tabular(year, month, day):
 
 	Works for any date after the Islamic epoch (622 CE).
 	Accurate to ±1-2 days vs the astronomical Umm al-Qura calendar.
-	Activated automatically when hijri-converter raises OverflowError
+	Activated automatically when hijridate raises OverflowError
 	(dates before 1924-08-01 or after 2077-11-16).
 	"""
 	# Step 1 — Gregorian → Julian Day Number (proleptic Gregorian calendar)
@@ -63,8 +32,9 @@ def _gregorian_to_hijri_tabular(year, month, day):
 		"month": h_month,
 		"day": h_day,
 		"formatted": f"{h_year:04d}-{h_month:02d}-{h_day:02d}",
-		"month_name": _MONTH_NAMES_EN[h_month],
-		"month_name_ar": _MONTH_NAMES_AR[h_month],
+		# The library's names, the same as Hijri.month_name() gives inside its range.
+		"month_name": get_locale("en").month_name(h_month),
+		"month_name_ar": get_locale("ar").month_name(h_month),
 	}
 
 

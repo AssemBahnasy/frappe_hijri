@@ -1,23 +1,23 @@
 # Conversion Algorithms
 
-The browser and the server use **one calendar**: Umm al-Qura, from the `hijri-converter`
-library. The browser receives the library's own table in the boot info, so a date picked in
+The browser and the server use **one calendar**: Umm al-Qura, from the `hijridate`
+library (pinned `~=2.6` in `pyproject.toml`; formerly named `hijri-converter`). The browser receives the library's own table in the boot info, so a date picked in
 the desk is the date the server converts and validates.
 
 ## Summary
 
 | Algorithm | Range | Server | Browser |
 |-----------|-------|--------|---------|
-| Umm al-Qura table | 1343-01-01 – 1500-12-30 AH (1924-08-01 – 2077-11-16) | `hijri_converter` | `hijri_utils.js`, same table |
+| Umm al-Qura table | 1343-01-01 – 1500-12-30 AH (1924-08-01 – 2077-11-16) | `hijridate` | `hijri_utils.js`, same table |
 | Tabular Islamic calendar | Outside that range | Fallback in `api/hijri.py`, `utils/date_utils.py` | Fallback in `hijri_utils.js` |
 
 ## Umm al-Qura (both sides)
 
-`hijri_converter.ummalqura.MONTH_STARTS` lists, for every Hijri month from 1343-01 to the
+`hijridate.ummalqura.MONTH_STARTS` lists, for every Hijri month from 1343-01 to the
 start of 1501-01, the Reduced Julian Day (RJD = JDN − 2400000) on which it begins (1,897
 numbers). `HIJRI_OFFSET` (1342 × 12) is the count of months before the first entry.
 
-| Question | How (server, `hijri_converter.convert`) | Browser mirror (`hijri_utils.js`) |
+| Question | How (server, `hijridate.convert`) | Browser mirror (`hijri_utils.js`) |
 |---|---|---|
 | Gregorian → Hijri | `Gregorian.to_hijri`: the last month start ≤ the day's RJD (`bisect`) | `gregorianToHijri`: binary search |
 | Hijri → Gregorian | `Hijri.to_julian`: `month_starts[index] + day − 1` | `hijriToGregorian` |
@@ -26,7 +26,7 @@ numbers). `HIJRI_OFFSET` (1342 × 12) is the count of months before the first en
 **How the table reaches the browser:** `frappe_hijri.boot.get_umm_al_qura_table()` puts
 `{month_offset, month_starts}` in `frappe.boot.hijri_umm_al_qura` (`extend_bootinfo`, about
 11 KB of the boot response). The table is never copied into the app's code, so upgrading
-`hijri-converter` updates both sides.
+`hijridate` updates both sides.
 
 **Guarded by:** `tests/test_calendar_consistency.py` runs `hijri_utils.js` in Node with that boot
 info and compares it with the server's endpoints for every day and every month of the range.

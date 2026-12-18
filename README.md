@@ -16,7 +16,7 @@ Install once — every app on the site can use `"Hijri Date"` as a native fieldt
 
 - **Custom Datepicker**: Three-level navigation (Days → Months → Years). Keyboard: `t` = today, `Esc` = close. Language-aware: shows Arabic month names when the user's language is Arabic, English abbreviations otherwise.
 - **Filter Integration**: "Between" condition opens a range picker; all date operators (Before, After, On or Before, On or After, Timespan) work exactly as they do for the built-in Date fieldtype.
-- **Umm al-Qura Server API**: Three whitelisted endpoints backed by the `hijri-converter` library for accurate Hijri ↔ Gregorian conversion.
+- **Umm al-Qura Server API**: Three whitelisted endpoints backed by the `hijridate` library for accurate Hijri ↔ Gregorian conversion.
 - **Client-Side Conversion**: The same Umm al-Qura calendar as the server — the library's table is sent in the boot info — so conversion is instant, needs no server round-trip, and always agrees with the server.
 - **Form Builder Support**: `"Hijri Date"` appears in the "Add Field" dialog and renders correctly on the Form Builder canvas.
 - **Configurable Format**: Choose from six display formats in Hijri Settings. Stored value is always `YYYY-MM-DD` internally.
@@ -26,7 +26,7 @@ Install once — every app on the site can use `"Hijri Date"` as a native fieldt
 
 - [**Frappe Framework**](https://github.com/frappe/frappe): Frappe Hijri integrates at five layers — Python fieldtype registration, MariaDB type map, DocField meta patching, JavaScript control classes, and boot info delivery — making `"Hijri Date"` indistinguishable from a native Frappe fieldtype.
 
-- [**hijri-converter**](https://github.com/dralshehri/hijri-converter): A Python library implementing the Umm al-Qura calendar used in Saudi Arabia. Used for all server-side Hijri ↔ Gregorian conversions.
+- [**hijridate**](https://github.com/dralshehri/hijridate) (formerly `hijri-converter`): A Python library implementing the Umm al-Qura calendar used in Saudi Arabia. Used for all server-side Hijri ↔ Gregorian conversions.
 
 ---
 
@@ -102,7 +102,7 @@ frappe_hijri.hijri.hijriMonthDays(1446, 10);       // 29
 ### Python
 
 ```python
-from hijri_converter import Hijri, Gregorian
+from hijridate import Hijri, Gregorian
 
 h = Gregorian(2025, 4, 6).to_hijri()   # Hijri(1446, 10, 8)
 g = Hijri(1446, 10, 8).to_gregorian()  # datetime.date(2025, 4, 6)
@@ -131,7 +131,7 @@ Full architecture, algorithm notes, and detailed API reference are in [`frappe_h
 | Dependency | Version |
 |------------|---------|
 | Frappe | v16+ |
-| `hijri-converter` | >= 2.3.0 |
+| `hijridate` | ~= 2.6 (2.6 or later, below 3.0) |
 
 ---
 
@@ -142,7 +142,7 @@ Full architecture, algorithm notes, and detailed API reference are in [`frappe_h
 | `"Hijri Date"` not in fieldtype dropdown | `bench --site your-site install-app frappe_hijri` |
 | Empty box in Form Builder | `bench build --app frappe_hijri` |
 | Date format not applying | Refresh the page after saving Hijri Settings |
-| `ModuleNotFoundError: hijri_converter` | `bench setup requirements` or `bench pip install hijri-converter` |
+| `ModuleNotFoundError: hijridate` | `bench setup requirements` or `bench pip install "hijridate~=2.6"` |
 
 ---
 

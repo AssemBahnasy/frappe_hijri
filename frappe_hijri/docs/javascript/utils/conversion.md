@@ -7,7 +7,7 @@ Umm al-Qura range. How the table works: [Conversion Algorithms](../../algorithms
 ## `gregorianToHijri(gy, gm, gd) → {year, month, day}`
 
 Converts a Gregorian date to Hijri. Umm al-Qura from the boot table (mirrors
-`hijri_converter.convert.Gregorian.to_hijri`); tabular outside 1924-08-01 – 2077-11-16 or
+`hijridate.convert.Gregorian.to_hijri`); tabular outside 1924-08-01 – 2077-11-16 or
 without the boot info.
 
 ## `hijriToGregorian(hy, hm, hd) → {year, month, day}`

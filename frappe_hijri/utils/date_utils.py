@@ -7,7 +7,7 @@ data integrity on Hijri Date fields at save time and during data import.
 """
 
 import frappe
-
+from hijridate import Hijri
 
 # ---------------------------------------------------------------------------
 # Public helpers
@@ -30,15 +30,16 @@ def validate_hijri_date(value, fieldname=None, label=None):
 
 	Example (in a DocType controller)::
 
-		from frappe_hijri.utils.date_utils import validate_hijri_date
+	        from frappe_hijri.utils.date_utils import validate_hijri_date
 
-		class MyDoc(Document):
-			def validate(self):
-				validate_hijri_date(
-					self.birth_date_hijri,
-					fieldname="birth_date_hijri",
-					label=self.meta.get_field("birth_date_hijri").label,
-				)
+
+	        class MyDoc(Document):
+	            def validate(self):
+	                validate_hijri_date(
+	                    self.birth_date_hijri,
+	                    fieldname="birth_date_hijri",
+	                    label=self.meta.get_field("birth_date_hijri").label,
+	                )
 	"""
 	if not value:
 		return
@@ -51,9 +52,7 @@ def validate_hijri_date(value, fieldname=None, label=None):
 		y, m, d = int(parts[0]), int(parts[1]), int(parts[2])
 	except (ValueError, IndexError, AttributeError):
 		frappe.throw(
-			frappe._("{0}: invalid Hijri date {1!r}. Expected YYYY-MM-DD.").format(
-				display, value
-			),
+			frappe._("{0}: invalid Hijri date {1!r}. Expected YYYY-MM-DD.").format(display, value),
 			title=frappe._("Invalid Hijri Date"),
 		)
 		return  # unreachable — satisfies static analysis
@@ -61,7 +60,7 @@ def validate_hijri_date(value, fieldname=None, label=None):
 	# Step 2 — month range
 	if not 1 <= m <= 12:
 		frappe.throw(
-			frappe._("{0}: month must be 1–12, got {1}.").format(display, m),
+			frappe._("{0}: month must be 1-12, got {1}.").format(display, m),
 			title=frappe._("Invalid Hijri Date"),
 		)
 		return
@@ -70,9 +69,9 @@ def validate_hijri_date(value, fieldname=None, label=None):
 	max_day = _month_length(y, m)
 	if not 1 <= d <= max_day:
 		frappe.throw(
-			frappe._(
-				"{0}: day {1} is out of range — Hijri month {2}/{3} has only {4} days."
-			).format(display, d, m, y, max_day),
+			frappe._("{0}: day {1} is out of range — Hijri month {2}/{3} has only {4} days.").format(
+				display, d, m, y, max_day
+			),
 			title=frappe._("Invalid Hijri Date"),
 		)
 
@@ -118,15 +117,12 @@ def format_hijri_date(value, fmt=None):
 def _month_length(year, month):
 	"""Return the number of days in a Hijri month.
 
-	Uses the Umm al-Qura library for dates in its supported range
-	(~1343–1500 AH).  Falls back to the tabular approximation for
-	historical dates, consistent with api/hijri.py's fallback strategy.
+	Uses hijridate's Umm al-Qura table for 1343-1500 AH, and the tabular calendar
+	outside it, as the browser does (public/js/utils/hijri_utils.js: hijriMonthDays).
 	"""
 	try:
-		from hijri_converter import Hijri
-
 		return Hijri(year, month, 1).month_length()
-	except (ValueError, OverflowError, ImportError):
+	except (ValueError, OverflowError):
 		# Tabular approximation: odd months 30 days, even 29, month-12 leap 30
 		if month == 12 and _is_leap_year(year):
 			return 30

@@ -1,7 +1,7 @@
 # Server API
 
 **File:** `frappe_hijri/api/hijri.py`
-**Library:** `hijri-converter` (Umm al-Qura calendar) with automatic Meeus tabular fallback for dates before ~1925 CE.
+**Library:** `hijridate` (Umm al-Qura calendar) with automatic Meeus tabular fallback outside 1924-08-01 – 2077-11-16. Month names come from the library in both cases (`hijridate.locales`).
 
 ---
 

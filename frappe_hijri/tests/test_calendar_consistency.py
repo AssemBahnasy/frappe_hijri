@@ -12,7 +12,7 @@ from datetime import date, timedelta
 
 import frappe
 from frappe.tests import IntegrationTestCase
-from hijri_converter import ummalqura
+from hijridate import Hijri, ummalqura
 
 from frappe_hijri.api.hijri import get_hijri_month_length, gregorian_to_hijri, hijri_to_gregorian
 from frappe_hijri.boot import extend_bootinfo
@@ -151,6 +151,14 @@ class TestCalendarConsistency(IntegrationTestCase):
 		server = [as_tuple(hijri_to_gregorian(y, m, d)) for y, m, d in questions]
 
 		self.assert_same(questions, browser, server)
+
+	def test_fallback_month_names_match_library(self):
+		# Outside the table the server converts itself; its names must be the library's.
+		for day in GREGORIAN_OUTSIDE_TABLE:
+			result = gregorian_to_hijri(day.isoformat())
+			in_table = Hijri(1446, result["month"], 1)
+			self.assertEqual(result["month_name"], in_table.month_name(), day)
+			self.assertEqual(result["month_name_ar"], in_table.month_name("ar"), day)
 
 	def test_month_length_outside_table_matches_validator(self):
 		months = [(y, m) for y in HIJRI_YEARS_OUTSIDE_TABLE for m in range(1, 13)]

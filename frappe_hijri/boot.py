@@ -1,4 +1,4 @@
-from hijri_converter import ummalqura
+from hijridate import ummalqura
 
 from frappe_hijri import get_hijri_date_format
 
@@ -9,7 +9,7 @@ def extend_bootinfo(bootinfo):
 
 
 def get_umm_al_qura_table() -> dict:
-	"""Return hijri-converter's Umm al-Qura month starts, for the browser to convert as the server does.
+	"""Return hijridate's Umm al-Qura month starts, for the browser to convert as the server does.
 
 	Read by public/js/utils/hijri_utils.js; the format is in docs/algorithms.md.
 	"""
