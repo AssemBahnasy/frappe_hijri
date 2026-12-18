@@ -6,15 +6,15 @@
 
 **File:** `public/js/form_builder_patch.js`
 
-Frappe's Form Builder is a Vue 3 app loaded lazily. Without this patch, `"Hijri Date"` fields render as empty boxes in the builder canvas.
+Frappe's Form Builder is a Vue 3 app loaded lazily. It draws a field with the component named after its type (`components/Field.vue`: `"<Fieldtype>Control"`); without a `HijriDateControl`, a Hijri Date field draws nothing and cannot be selected or moved.
 
-### `HijriDateControl` Vue Component
+### `HijriDateControl`
 
-A read-only preview rendered inside the Form Builder's canvas. Shows the field label and a disabled `<input>` — matches the appearance of other built-in field type previews.
+The same component Frappe draws Date and Datetime with, `DataControl` (`form_builder/globals.js`): the label, required mark, description and the field's edit actions, like any built-in field. A component of the app's own written as a `template` string renders nothing there, because the builder's Vue build has no template compiler.
 
 ### `patchFormBuilder(FormBuilder)`
 
-Wraps `FormBuilder.setup_app()` to register `HijriDateControl` as a Vue component before the app mounts.
+Wraps `FormBuilder.setup_app()` to register `HijriDateControl` (as the app's `DataControl`) once the app is created.
 
 Also pushes `"Hijri Date"` into `frappe.model.all_fieldtypes` so it appears in the "Add Field" autocomplete dialog.
 
