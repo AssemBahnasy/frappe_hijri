@@ -1,10 +1,10 @@
 """Timespan filters on Hijri Date fields count Hijri periods (utils/timespan.py)."""
 
 import frappe
-from frappe.core.doctype.doctype.test_doctype import new_doctype
 from frappe.tests import IntegrationTestCase
 from hijridate import Hijri
 
+from frappe_hijri.tests.utils import drop_hijri_doctype, make_hijri_doctype
 from frappe_hijri.utils.timespan import get_hijri_timespan_range
 
 # 18 Dec 2026 is 9 Rajab 1448 (month 7, so the quarter is months 7-9); 20 Jun 2026 is 5 Muharram 1448.
@@ -73,16 +73,11 @@ class TestHijriTimespanFilter(IntegrationTestCase):
 	@classmethod
 	def setUpClass(cls):
 		super().setUpClass()
-		_drop_test_doctype()  # a leftover from an interrupted run
-		new_doctype(
-			TEST_DOCTYPE, fields=[{"fieldname": "hijri_on", "label": "Hijri On", "fieldtype": "Hijri Date"}]
-		).insert(ignore_permissions=True)
-		for hijri_on in ("1448-06-29", "1448-07-01", "1448-07-30", "1448-08-01"):
-			frappe.get_doc({"doctype": TEST_DOCTYPE, "hijri_on": hijri_on}).insert()
+		make_hijri_doctype(TEST_DOCTYPE, ["1448-06-29", "1448-07-01", "1448-07-30", "1448-08-01"])
 
 	@classmethod
 	def tearDownClass(cls):
-		_drop_test_doctype()
+		drop_hijri_doctype(TEST_DOCTYPE)
 		super().tearDownClass()
 
 	def test_this_month_lists_the_hijri_month(self):
@@ -91,12 +86,3 @@ class TestHijriTimespanFilter(IntegrationTestCase):
 				TEST_DOCTYPE, filters=[["hijri_on", "Timespan", "this month"]], pluck="hijri_on"
 			)
 		self.assertEqual(sorted(found), ["1448-07-01", "1448-07-30"])
-
-
-def _drop_test_doctype():
-	# Creating a DocType commits (CREATE TABLE), so removing it must commit too, or the test's rollback
-	# brings it back; Frappe keeps a deleted DocType's table, so its rows go first.
-	if frappe.db.exists("DocType", TEST_DOCTYPE):
-		frappe.db.delete(TEST_DOCTYPE)
-		frappe.delete_doc("DocType", TEST_DOCTYPE, force=True)
-		frappe.db.commit()

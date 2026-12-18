@@ -59,7 +59,7 @@ Navigate to **Hijri Settings** to configure the site-wide display format:
 |---------|---------|---------|
 | Date Format | `yyyy-mm-dd`, `dd-mm-yyyy`, `dd/mm/yyyy`, `dd.mm.yyyy`, `mm/dd/yyyy`, `mm-dd-yyyy` | `yyyy-mm-dd` |
 
-The stored value is always `YYYY-MM-DD` (e.g. `1447-10-07`). The display format only affects how dates appear in inputs and list views. After changing the format, refresh the page.
+The stored value is always `YYYY-MM-DD` (e.g. `1447-10-07`). The display format affects how dates appear in inputs, list views, print formats, Jinja templates and report PDFs. After changing the format, refresh the page.
 
 ---
 
