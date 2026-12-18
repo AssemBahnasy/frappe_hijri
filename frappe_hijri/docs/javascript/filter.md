@@ -59,6 +59,8 @@ Runs the original first (which resets `df.fieldtype` to `df.original_type`), the
 | `"Between"` | `"HijriDateRange"` | `"Date"` → `"DateRange"` (line 596) |
 | `"Timespan"` | `"Select"` + timespan options | `"Date"` → `"Select"` (line 599) |
 
+The Timespan options are Frappe's; the server counts them in Hijri months and years for a Hijri Date field ([Timespan Filters](../python/timespan.md)).
+
 When `df.fieldtype` is `"HijriDateRange"`, Frappe instantiates `ControlHijriDateRange` — a single-input range picker backed by `HijriPicker` in range mode.
 
 ```javascript

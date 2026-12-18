@@ -1,7 +1,9 @@
 app_name = "frappe_hijri"
 app_title = "Frappe Hijri"
 app_publisher = "AssemBahnasy"
-app_description = "An app that incorporates the Hijri Islamic calendar as a new date field in Frappe framework"
+app_description = (
+	"An app that incorporates the Hijri Islamic calendar as a new date field in Frappe framework"
+)
 app_email = "bahnasyassem@gmail.com"
 app_license = "mit"
 app_logo_url = "/assets/frappe_hijri/icons/desktop_icons/solid/hijri.svg"
@@ -116,6 +118,8 @@ extend_bootinfo = "frappe_hijri.boot.extend_bootinfo"
 # Request Events
 # ----------------
 before_request = ["frappe_hijri.register_hijri_date_type_map"]
+# Background jobs (prepared reports, scheduled tasks) need the same patches as requests
+before_job = ["frappe_hijri.register_hijri_date_type_map"]
 
 # Integration Setup
 # ------------------

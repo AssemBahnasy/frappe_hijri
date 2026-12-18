@@ -14,6 +14,7 @@ Technical reference for contributors and integrators. For installation and usage
 - [Server API](python/api.md) — `api/hijri.py`: three conversion endpoints
 - [Hooks](python/hooks.md) — `hooks.py`: all active hooks explained
 - [Server Utilities](python/server-utils.md) — `utils/date_utils.py`, `utils/formatters.py`
+- [Timespan Filters](python/timespan.md) — `utils/timespan.py`: This Month, Last Week… counted in Hijri
 
 ### JavaScript
 

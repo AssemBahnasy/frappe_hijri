@@ -11,6 +11,7 @@
 | `before_app_install` | `["frappe_hijri.ensure_hijri_type_map_for_install"]` | Patches type map before `sync_for` during `bench install-app` |
 | `before_migrate` | `["frappe_hijri.register_hijri_date_type_map"]` | Patches type map and DocField meta before `bench migrate` |
 | `before_request` | `["frappe_hijri.register_hijri_date_type_map"]` | Re-patches on every HTTP request |
+| `before_job` | `["frappe_hijri.register_hijri_date_type_map"]` | The same patches in background jobs (prepared reports, scheduled tasks); `frappe.call` passes only the arguments it accepts (`utils/background_jobs.py`) |
 | `extend_bootinfo` | `"frappe_hijri.boot.extend_bootinfo"` | Sends `hijri_date_format` and the Umm al-Qura table (`hijri_umm_al_qura`, from `get_umm_al_qura_table`) to the browser in the boot response |
 
 ---

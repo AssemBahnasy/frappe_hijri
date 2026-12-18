@@ -10,9 +10,11 @@ frappe_hijri/
 ├── utils/
 │   ├── __init__.py
 │   ├── date_utils.py                        # validate_hijri_date(), format_hijri_date()
-│   └── formatters.py                        # patch_format_value() — monkey-patches frappe.utils.formatters
+│   ├── formatters.py                        # patch_format_value() — monkey-patches frappe.utils.formatters
+│   └── timespan.py                          # Timespan filters on Hijri Date fields count Hijri periods
 ├── tests/
-│   └── test_calendar_consistency.py         # runs hijri_utils.js in Node, compares with the server
+│   ├── test_calendar_consistency.py         # runs hijri_utils.js in Node, compares with the server
+│   └── test_timespan_filters.py             # Hijri periods, and a list filtered by This Month
 ├── frappe_hijri/
 │   └── doctype/
 │       └── hijri_settings/
