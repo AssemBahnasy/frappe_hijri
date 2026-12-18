@@ -24,7 +24,7 @@
 | `t` (no modifiers) | Select today's Hijri date |
 | `Escape` | Close picker |
 
-Mirrors `ControlDate.set_t_for_today` in `frappe/public/js/frappe/form/controls/date.js`.
+Mirrors `ControlDate.set_t_for_today` in `frappe/public/js/frappe/form/controls/date.js`: "today" is the day `frappe.datetime.nowdate()` gives a Date field (the user's time zone, else the system's), through `frappe_hijri.hijri.today()`. The picker's "Today" button and highlight use the same.
 
 ### Value Pipeline
 

@@ -4,13 +4,15 @@
 frappe_hijri/
 ├── __init__.py                              # Fieldtype registration, MariaDB patch
 ├── hooks.py                                 # All Frappe hooks
-├── boot.py                                  # extend_bootinfo → frappe.boot.hijri_date_format
+├── boot.py                                  # extend_bootinfo → frappe.boot.hijri_date_format, hijri_umm_al_qura
 ├── api/
 │   └── hijri.py                             # 3 whitelisted conversion endpoints
 ├── utils/
 │   ├── __init__.py
 │   ├── date_utils.py                        # validate_hijri_date(), format_hijri_date()
 │   └── formatters.py                        # patch_format_value() — monkey-patches frappe.utils.formatters
+├── tests/
+│   └── test_calendar_consistency.py         # runs hijri_utils.js in Node, compares with the server
 ├── frappe_hijri/
 │   └── doctype/
 │       └── hijri_settings/
@@ -24,7 +26,7 @@ frappe_hijri/
         ├── formatters.js                    # frappe.form.formatters.HijriDate (read-only display)
         ├── form_builder_patch.js            # Vue component + FormBuilder lazy-load interception
         ├── utils/
-        │   └── hijri_utils.js              # frappe_hijri.hijri namespace (Kuwaiti Algorithm)
+        │   └── hijri_utils.js              # frappe_hijri.hijri namespace (Umm al-Qura from the boot table)
         ├── controls/
         │   ├── hijri_picker.js             # HijriPicker — shared calendar widget
         │   ├── hijri_date.js               # ControlHijriDate — form edit control

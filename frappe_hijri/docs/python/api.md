@@ -13,7 +13,7 @@
 | Returns | `{year, month, day, formatted, month_name, month_name_ar}` |
 | Errors | `frappe.ValidationError` (title: "Invalid Gregorian Date") for structurally invalid input |
 
-Dates in range 1343–1500 AH (~1925–2076 CE) use the Umm al-Qura library. Earlier dates silently fall back to the Meeus tabular algorithm — see [Conversion Algorithms](../algorithms.md).
+Dates in range 1343–1500 AH (1924-08-01 – 2077-11-16) use the Umm al-Qura library. Dates outside it silently fall back to the Meeus tabular algorithm — see [Conversion Algorithms](../algorithms.md).
 
 ```javascript
 frappe.call({
@@ -35,7 +35,7 @@ frappe.call({
 | Returns | `{year, month, day, formatted, clamped}` |
 | Errors | `"Missing Parameters"` or `"Invalid Hijri Date"` |
 
-**Day clamping:** When the requested day exceeds the Umm al-Qura month length (which can differ from the client-side Kuwaiti Algorithm by ±1 day), the day is silently clamped and `clamped: true` is set in the response.
+**Day clamping:** When the requested day exceeds the Umm al-Qura month length, the day is silently clamped and `clamped: true` is set in the response. The desk uses the same month lengths, so only other callers hit this — see [Conversion Algorithms](../algorithms.md#day-clamping).
 
 ```javascript
 frappe.call({

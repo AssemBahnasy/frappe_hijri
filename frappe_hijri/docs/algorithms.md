@@ -1,35 +1,53 @@
 # Conversion Algorithms
 
+The browser and the server use **one calendar**: Umm al-Qura, from the `hijri-converter`
+library. The browser receives the library's own table in the boot info, so a date picked in
+the desk is the date the server converts and validates.
+
 ## Summary
 
-| Algorithm | Location | Range | Accuracy | Used for |
-|-----------|----------|-------|----------|---------|
-| Umm al-Qura (`hijri-converter`) | Python | ~1925–2076 CE (1343–1500 AH) | Exact (astronomical) | Primary server-side |
-| Meeus Tabular | Python (automatic fallback) | Any date ≥ 622 CE | ±1–2 days | Pre-1925 CE server-side |
-| Kuwaiti Algorithm | JavaScript | Practical range | ±1–2 days | All client-side |
+| Algorithm | Range | Server | Browser |
+|-----------|-------|--------|---------|
+| Umm al-Qura table | 1343-01-01 – 1500-12-30 AH (1924-08-01 – 2077-11-16) | `hijri_converter` | `hijri_utils.js`, same table |
+| Tabular Islamic calendar | Outside that range | Fallback in `api/hijri.py`, `utils/date_utils.py` | Fallback in `hijri_utils.js` |
 
----
+## Umm al-Qura (both sides)
 
-## Umm al-Qura (Python primary)
+`hijri_converter.ummalqura.MONTH_STARTS` lists, for every Hijri month from 1343-01 to the
+start of 1501-01, the Reduced Julian Day (RJD = JDN − 2400000) on which it begins (1,897
+numbers). `HIJRI_OFFSET` (1342 × 12) is the count of months before the first entry.
 
-The `hijri-converter` library uses pre-computed Umm al-Qura data — the official Islamic calendar of Saudi Arabia, based on astronomical lunar observations. Dates outside its range raise `OverflowError`, which automatically activates the Meeus fallback.
+| Question | How (server, `hijri_converter.convert`) | Browser mirror (`hijri_utils.js`) |
+|---|---|---|
+| Gregorian → Hijri | `Gregorian.to_hijri`: the last month start ≤ the day's RJD (`bisect`) | `gregorianToHijri`: binary search |
+| Hijri → Gregorian | `Hijri.to_julian`: `month_starts[index] + day − 1` | `hijriToGregorian` |
+| Month length | `Hijri.month_length`: next start − this start | `hijriMonthDays` |
 
----
+**How the table reaches the browser:** `frappe_hijri.boot.get_umm_al_qura_table()` puts
+`{month_offset, month_starts}` in `frappe.boot.hijri_umm_al_qura` (`extend_bootinfo`, about
+11 KB of the boot response). The table is never copied into the app's code, so upgrading
+`hijri-converter` updates both sides.
 
-## Meeus Tabular Algorithm (Python fallback)
+**Guarded by:** `tests/test_calendar_consistency.py` runs `hijri_utils.js` in Node with that boot
+info and compares it with the server's endpoints for every day and every month of the range.
+It needs Node.js (CI installs it) and is skipped without it, so a local run without Node is not
+a full one.
 
-A pure-arithmetic implementation with no lookup tables. Triggered automatically by `gregorian_to_hijri()` when `hijri-converter` raises `OverflowError`.
+## Tabular fallback (outside the table)
 
-**Step 1 — Gregorian → Julian Day Number (JDN)**
+Pure arithmetic, no table. Within the table's range it differs from Umm al-Qura by up to
+1–2 days, so it is used only where Umm al-Qura has no data:
 
-```
-a   = ⌊(14 − M) / 12⌋
-y   = Y + 4800 − a
-m   = M + 12a − 3
-JDN = D + ⌊(153m + 2) / 5⌋ + 365y + ⌊y/4⌋ − ⌊y/100⌋ + ⌊y/400⌋ − 32045
-```
+| Side | Where |
+|---|---|
+| Server, Gregorian → Hijri | `api/hijri.py: _gregorian_to_hijri_tabular` (on `OverflowError`) |
+| Server, month length | `utils/date_utils.py: _month_length` (odd months 30, even 29, month 12 is 30 in leap years) |
+| Browser, all three | `hijri_utils.js: jdnToHijriTabular`, `hijriToJdnTabular`, `hijriMonthDays`. Also used if the boot info is missing |
 
-**Step 2 — JDN → Hijri**
+`hijri_to_gregorian` and `get_hijri_month_length` raise "Invalid Hijri Date" outside the
+table. The browser still answers there, with the tabular calendar.
+
+**Gregorian → Hijri (Meeus)**: Gregorian → Julian Day Number, then:
 
 ```
 l       = JDN − 1948440 + 10632
@@ -43,36 +61,14 @@ H_month = ⌊24l / 709⌋
 H_day   = l − ⌊709 × H_month / 24⌋
 ```
 
-**Verified against Umm al-Qura (within its range):**
+## Day clamping
 
-| Gregorian | Meeus result | Library result |
-|-----------|-------------|----------------|
-| 1930-05-10 | 1348-12-11 | 1348-12-11 |
-| 1925-03-01 | 1343-09-06 | 1343-09-06 |
-
----
-
-## Kuwaiti Algorithm (JavaScript)
-
-Converts via Julian Day Number as an intermediate:
-
-- **Gregorian → Hijri:** Gregorian → JDN → Hijri (tabular Islamic calendar formula)
-- **Hijri → Gregorian:** Hijri → JDN → Gregorian
-
-Used client-side for all datepicker rendering and display formatting. No server round-trip.
-
----
-
-## Discrepancy Handling
-
-The Kuwaiti Algorithm and Umm al-Qura can differ by ±1–2 days. The `hijri_to_gregorian()` endpoint handles this with day clamping:
-
-1. Client selects day `D` using the Kuwaiti Algorithm
-2. Server checks `D` against the Umm al-Qura month length — which may be shorter
-3. If `D > month_length`, the day is silently clamped to `month_length`
-4. The response includes `clamped: true`
-
-The caller should show a non-blocking alert when `clamped` is `true`:
+`hijri_to_gregorian()` moves a day past the end of the Umm al-Qura month (day 30 of a 29-day
+month) to the month's last day and returns `clamped: true`; the browser's
+`hijriToGregorian` clamps the same way. In the desk the picker never offers
+such a day and the control rejects it when typed (`ControlHijriDate.validate`, with the same
+month lengths), so it only comes from another caller: a script, an API client. Show a
+non-blocking alert when it happens:
 
 ```javascript
 if (r.message.clamped) {

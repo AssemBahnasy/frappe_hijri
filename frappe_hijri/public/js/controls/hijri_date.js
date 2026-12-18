@@ -55,14 +55,9 @@ frappe.ui.form.ControlHijriDate = class ControlHijriDate extends frappe.ui.form.
 		});
 	}
 
-	// Mirrors ControlDate.get_now_date (date.js:138)
+	// Same day as a Date field's 't' (ControlDate.set_t_for_today uses frappe.datetime.nowdate).
 	get_now_date() {
-		const now = new Date();
-		return frappe_hijri.hijri.gregorianToHijri(
-			now.getFullYear(),
-			now.getMonth() + 1,
-			now.getDate()
-		);
+		return frappe_hijri.hijri.today();
 	}
 
 	// ── Value pipeline ──────────────────────────────────────────────────────────
@@ -157,11 +152,7 @@ frappe.ui.form.ControlHijriDate = class ControlHijriDate extends frappe.ui.form.
 		const max_day = frappe_hijri.hijri.hijriMonthDays(p[0], p[1]);
 		if (p[2] > max_day) {
 			frappe.show_alert({
-				message: __("{0} has only {1} days in Hijri month {2}", [
-					p[0],
-					max_day,
-					p[1],
-				]),
+				message: __("{0} has only {1} days in Hijri month {2}", [p[0], max_day, p[1]]),
 				indicator: "red",
 			});
 			return "";

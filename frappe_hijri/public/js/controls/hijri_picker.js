@@ -216,7 +216,9 @@
 			const use_ar = (frappe.boot?.lang || frappe.lang || "en").startsWith("ar");
 
 			// Day-view header: full name, one language — mirrors "April, 2026"
-			let html = this.nav_html(`${use_ar ? ar : en}, <span class="hijri-dp-nav-year">${hy}</span>`);
+			let html = this.nav_html(
+				`${use_ar ? ar : en}, <span class="hijri-dp-nav-year">${hy}</span>`
+			);
 			const day_names = [
 				__("Su"),
 				__("Mo"),
@@ -257,7 +259,8 @@
 					cls += this.range_cell_classes(hy, hm, d, r_low, r_high);
 				} else {
 					const sel = this.selected;
-					if (sel && hy === sel.year && hm === sel.month && d === sel.day) cls += " -sel-";
+					if (sel && hy === sel.year && hm === sel.month && d === sel.day)
+						cls += " -sel-";
 				}
 
 				html += `<div class="${cls}" data-day="${d}">${d}</div>`;
@@ -402,8 +405,7 @@
 			const cell = { year: hy, month: hm, day: d };
 			const is_start = hy === r_low.year && hm === r_low.month && d === r_low.day;
 			const is_end = hy === r_high.year && hm === r_high.month && d === r_high.day;
-			const in_range =
-				this.cmp_date(cell, r_low) > 0 && this.cmp_date(cell, r_high) < 0;
+			const in_range = this.cmp_date(cell, r_low) > 0 && this.cmp_date(cell, r_high) < 0;
 
 			let cls = "";
 			if (is_start) cls += " -range-start-";
@@ -514,14 +516,9 @@
 
 		// ── Helpers ─────────────────────────────────────────────────────────────────
 
-		// get_now_date mirrors ControlDate.get_now_date (date.js:138)
+		// Same day as a Date field's 't' (ControlDate.set_t_for_today uses frappe.datetime.nowdate).
 		get_now_date() {
-			const now = new Date();
-			return frappe_hijri.hijri.gregorianToHijri(
-				now.getFullYear(),
-				now.getMonth() + 1,
-				now.getDate()
-			);
+			return frappe_hijri.hijri.today();
 		}
 
 		// Parse a stored "YYYY-MM-DD" string into {year, month, day} or null

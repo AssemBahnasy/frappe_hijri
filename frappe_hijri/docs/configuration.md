@@ -30,6 +30,7 @@ frappe_hijri.hijri.getDateFormat()    public/js/utils/hijri_utils.js
 ```
 
 This mirrors the path Frappe uses for `sys_defaults.date_format` in System Settings.
+The same `extend_bootinfo()` also sends the Umm al-Qura table (`frappe.boot.hijri_umm_al_qura`), see [Conversion Algorithms](algorithms.md).
 
 ---
 

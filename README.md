@@ -17,7 +17,7 @@ Install once — every app on the site can use `"Hijri Date"` as a native fieldt
 - **Custom Datepicker**: Three-level navigation (Days → Months → Years). Keyboard: `t` = today, `Esc` = close. Language-aware: shows Arabic month names when the user's language is Arabic, English abbreviations otherwise.
 - **Filter Integration**: "Between" condition opens a range picker; all date operators (Before, After, On or Before, On or After, Timespan) work exactly as they do for the built-in Date fieldtype.
 - **Umm al-Qura Server API**: Three whitelisted endpoints backed by the `hijri-converter` library for accurate Hijri ↔ Gregorian conversion.
-- **Client-Side Conversion**: Pure JavaScript Kuwaiti Algorithm — instant conversion with no server round-trip.
+- **Client-Side Conversion**: The same Umm al-Qura calendar as the server — the library's table is sent in the boot info — so conversion is instant, needs no server round-trip, and always agrees with the server.
 - **Form Builder Support**: `"Hijri Date"` appears in the "Add Field" dialog and renders correctly on the Form Builder canvas.
 - **Configurable Format**: Choose from six display formats in Hijri Settings. Stored value is always `YYYY-MM-DD` internally.
 - **Theme Compatible**: Uses only Frappe CSS variables — adapts to light and dark themes automatically.

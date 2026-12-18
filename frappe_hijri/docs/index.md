@@ -17,7 +17,7 @@ Technical reference for contributors and integrators. For installation and usage
 
 ### JavaScript
 
-- [Conversion Utilities](javascript/utils.md) — `hijri_utils.js`: all public functions
+- [Conversion Utilities](javascript/utils/README.md) — `hijri_utils.js`: all public functions
 - [Picker Widget](javascript/picker.md) — `HijriPicker`: shared calendar widget
 - [Form Controls](javascript/controls.md) — `ControlHijriDate`, `ControlHijriDateRange`
 - [Filter Integration](javascript/filter.md) — `hijri_filter_patch.js`
@@ -25,5 +25,5 @@ Technical reference for contributors and integrators. For installation and usage
 
 ### Reference
 
-- [Conversion Algorithms](algorithms.md) — Kuwaiti, Umm al-Qura, Meeus Tabular, discrepancy handling
+- [Conversion Algorithms](algorithms.md) — one Umm al-Qura calendar on both sides, tabular fallback, day clamping
 - [CSS Reference](css.md) — Picker and range control classes, Frappe CSS variables
