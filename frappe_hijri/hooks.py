@@ -159,13 +159,12 @@ before_job = ["frappe_hijri.register_hijri_date_type_map"]
 # ---------------
 # Hook on document methods and events
 
-# doc_events = {
-# 	"*": {
-# 		"on_update": "method",
-# 		"on_cancel": "method",
-# 		"on_trash": "method"
-# 	}
-# }
+# Every save checks Hijri Date fields, as Frappe checks its own field types (docs/python/server-utils.md)
+doc_events = {
+	"*": {
+		"before_validate": "frappe_hijri.utils.date_utils.validate_hijri_fields",
+	}
+}
 
 # Scheduled Tasks
 # ---------------

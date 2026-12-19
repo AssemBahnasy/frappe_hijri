@@ -20,6 +20,7 @@ Install once — every app on the site can use `"Hijri Date"` as a native fieldt
 - **Client-Side Conversion**: The same Umm al-Qura calendar as the server — the library's table is sent in the boot info — so conversion is instant, needs no server round-trip, and always agrees with the server.
 - **Form Builder Support**: `"Hijri Date"` appears in the "Add Field" dialog and renders correctly on the Form Builder canvas.
 - **Configurable Format**: Choose from six display formats in Hijri Settings. Stored value is always `YYYY-MM-DD` internally.
+- **Checked on Save**: Every save, Data Import and REST API call included, refuses a Hijri date that does not exist (such as the 30th of a 29-day month) and stores valid ones as `YYYY-MM-DD`. No code is needed in your DocTypes.
 - **Theme Compatible**: Uses only Frappe CSS variables — adapts to light and dark themes automatically.
 
 ### Under the Hood

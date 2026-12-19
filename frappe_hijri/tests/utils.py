@@ -4,11 +4,11 @@ import frappe
 from frappe.core.doctype.doctype.test_doctype import new_doctype
 
 
-def make_hijri_doctype(doctype: str, hijri_dates: list[str]) -> None:
-	"""Create a DocType with one Hijri Date field, hijri_on, and one record per date."""
+def make_hijri_doctype(doctype: str, hijri_dates: list[str], **kwargs) -> None:
+	"""Create a DocType with one Hijri Date field, hijri_on, and one record per date; kwargs go to new_doctype."""
 	drop_hijri_doctype(doctype)  # a leftover from an interrupted run
 	new_doctype(
-		doctype, fields=[{"fieldname": "hijri_on", "label": "Hijri On", "fieldtype": "Hijri Date"}]
+		doctype, fields=[{"fieldname": "hijri_on", "label": "Hijri On", "fieldtype": "Hijri Date"}], **kwargs
 	).insert(ignore_permissions=True)
 	for hijri_on in hijri_dates:
 		frappe.get_doc({"doctype": doctype, "hijri_on": hijri_on}).insert()

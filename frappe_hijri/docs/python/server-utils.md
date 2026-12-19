@@ -6,25 +6,23 @@
 
 Mirrors `frappe/utils/dateutils.py` for Gregorian dates.
 
+### `validate_hijri_fields(doc, method=None)`
+
+Checks every Hijri Date field of a document and of its child rows on every save, on any DocType of any app
+(`doc_events` `"*"` → `before_validate` in `hooks.py`). Controllers need no code of their own.
+
+| Rule | Why |
+|------|-----|
+| A value that is not a real Hijri date stops the save with "Invalid Hijri Date"; a row's message starts "Row #n:" | The browser control checks dates, but Data Import, the REST API and scripts skip it |
+| A valid value is stored as `YYYY-MM-DD` (`1448-7-9` → `1448-07-09`) | The column is text: sorting and range filters need one form |
+| Runs on `before_validate`, before the controller's `validate`, and even with `flags.ignore_validate` | Frappe checks its own field types on every save the same way (`model/document.py: _validate`) |
+| Runs during Data Import (`frappe.flags.in_import`) | Imports are the main way a bad value gets in |
+
 ### `validate_hijri_date(value, fieldname=None, label=None)`
 
-Validates a stored Hijri date (`YYYY-MM-DD`) and throws `frappe.ValidationError` on failure.
-
-Call from a DocType controller's `validate()` method to enforce integrity at the server boundary — necessary because the JS form control validates interactively but can be bypassed by Data Importer, REST API, or bench scripts.
-
-```python
-from frappe_hijri.utils.date_utils import validate_hijri_date
-
-class MyDoc(Document):
-    def validate(self):
-        validate_hijri_date(
-            self.birth_date_hijri,
-            fieldname="birth_date_hijri",
-            label=self.meta.get_field("birth_date_hijri").label,
-        )
-```
-
-Checks in order: structural format (`YYYY-MM-DD`) → month range (1–12) → day within month length (Umm al-Qura when available, tabular fallback otherwise).
+Throws `frappe.ValidationError` unless `value` is a real Hijri date, and returns it as `YYYY-MM-DD`. Checks in order:
+three groups of digits → month 1–12 → day within the month's length (Umm al-Qura when available, tabular fallback
+otherwise). Display formats such as `09-07-1448` are refused: values are stored year first.
 
 ### `format_hijri_date(value, fmt=None)`
 

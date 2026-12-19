@@ -1,10 +1,4 @@
-"""
-frappe_hijri.utils.date_utils — server-side Hijri date helpers.
-
-Mirrors the role of frappe/utils/dateutils.py for Gregorian dates.
-Call validate_hijri_date() from a DocType's validate() method to enforce
-data integrity on Hijri Date fields at save time and during data import.
-"""
+"""Server-side Hijri date helpers, as frappe/utils/dateutils.py is for Gregorian dates (docs/python/server-utils.md)."""
 
 import frappe
 from hijridate import Hijri
@@ -14,48 +8,40 @@ from hijridate import Hijri
 # ---------------------------------------------------------------------------
 
 
+def validate_hijri_fields(doc, method=None):
+	"""before_validate hook: check every Hijri Date field of a document and its rows, and store it as YYYY-MM-DD.
+
+	Runs before the controller's validate and even with ignore_validate, as Frappe's own field checks do.
+	"""
+	for row in (doc, *doc.get_all_children()):
+		for df in row.meta.get("fields", {"fieldtype": "Hijri Date"}):
+			value = row.get(df.fieldname)
+			if not value:
+				continue
+			label = frappe._(df.label or df.fieldname)
+			if row.get("parentfield"):
+				label = "{} {}".format(frappe._("Row #{0}:").format(row.idx), label)
+			row.set(df.fieldname, validate_hijri_date(value, df.fieldname, label))
+
+
 def validate_hijri_date(value, fieldname=None, label=None):
-	"""Validate a stored Hijri date value (YYYY-MM-DD) and throw on failure.
+	"""Throw unless value is a real Hijri date written year-month-day; return it as YYYY-MM-DD.
 
-	Call from a document controller's validate() method for each Hijri Date
-	field that requires server-side enforcement (e.g. Data Importer bypass).
-
-	Args:
-		value:     The field value as stored in the document (str or None).
-		fieldname: The fieldname — used in the error message when label is None.
-		label:     Human-readable label shown in the validation error.
-
-	Raises:
-		frappe.ValidationError if the value is not a valid Hijri date.
-
-	Example (in a DocType controller)::
-
-	        from frappe_hijri.utils.date_utils import validate_hijri_date
-
-
-	        class MyDoc(Document):
-	            def validate(self):
-	                validate_hijri_date(
-	                    self.birth_date_hijri,
-	                    fieldname="birth_date_hijri",
-	                    label=self.meta.get_field("birth_date_hijri").label,
-	                )
+	Every save calls this through validate_hijri_fields, so controllers need not call it.
 	"""
 	if not value:
-		return
+		return value
 
 	display = label or fieldname or frappe._("Hijri Date")
 
-	# Step 1 — structural check
-	try:
-		parts = str(value).split("-")
-		y, m, d = int(parts[0]), int(parts[1]), int(parts[2])
-	except (ValueError, IndexError, AttributeError):
+	# Step 1 — structural check: three groups of digits
+	parts = str(value).strip().split("-")
+	if len(parts) != 3 or not all(part.isdigit() for part in parts):
 		frappe.throw(
 			frappe._("{0}: invalid Hijri date {1!r}. Expected YYYY-MM-DD.").format(display, value),
 			title=frappe._("Invalid Hijri Date"),
 		)
-		return  # unreachable — satisfies static analysis
+	y, m, d = (int(part) for part in parts)
 
 	# Step 2 — month range
 	if not 1 <= m <= 12:
@@ -63,7 +49,6 @@ def validate_hijri_date(value, fieldname=None, label=None):
 			frappe._("{0}: month must be 1-12, got {1}.").format(display, m),
 			title=frappe._("Invalid Hijri Date"),
 		)
-		return
 
 	# Step 3 — day range (Umm al-Qura when available, tabular fallback)
 	max_day = _month_length(y, m)
@@ -74,6 +59,8 @@ def validate_hijri_date(value, fieldname=None, label=None):
 			),
 			title=frappe._("Invalid Hijri Date"),
 		)
+
+	return f"{y:04d}-{m:02d}-{d:02d}"
 
 
 def format_hijri_date(value, fmt=None):

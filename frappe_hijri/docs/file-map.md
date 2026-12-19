@@ -9,7 +9,7 @@ frappe_hijri/
 │   └── hijri.py                             # 3 whitelisted conversion endpoints
 ├── utils/
 │   ├── __init__.py
-│   ├── date_utils.py                        # validate_hijri_date(), format_hijri_date()
+│   ├── date_utils.py                        # validate_hijri_fields() on every save, validate_hijri_date(), format_hijri_date()
 │   ├── formatters.py                        # patch_format_value(): Hijri dates in print formats and Jinja
 │   └── timespan.py                          # Timespan filters on Hijri Date fields count Hijri periods
 ├── locale/
@@ -19,6 +19,7 @@ frappe_hijri/
 │   ├── utils.py                             # throwaway DocType with a Hijri Date field
 │   ├── test_calendar_consistency.py         # runs hijri_utils.js in Node, compares with the server
 │   ├── test_print_format.py                 # print view, Jinja and frappe.format use the Hijri format
+│   ├── test_validation.py                   # every save refuses invalid Hijri dates and stores YYYY-MM-DD
 │   └── test_timespan_filters.py             # Hijri periods, and a list filtered by This Month
 ├── frappe_hijri/
 │   └── doctype/
