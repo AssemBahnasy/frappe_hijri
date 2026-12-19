@@ -12,6 +12,9 @@ frappe_hijri/
 │   ├── date_utils.py                        # validate_hijri_date(), format_hijri_date()
 │   ├── formatters.py                        # patch_format_value(): Hijri dates in print formats and Jinja
 │   └── timespan.py                          # Timespan filters on Hijri Date fields count Hijri periods
+├── locale/
+│   ├── main.pot                             # every translatable string (docs/translations.md)
+│   └── ar.po                                # Arabic
 ├── tests/
 │   ├── utils.py                             # throwaway DocType with a Hijri Date field
 │   ├── test_calendar_consistency.py         # runs hijri_utils.js in Node, compares with the server

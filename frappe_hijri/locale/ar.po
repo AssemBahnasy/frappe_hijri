@@ -1,0 +1,207 @@
+# Arabic translations for Frappe Hijri.
+# Copyright (C) 2026 AssemBahnasy
+# This file is distributed under the same license as the Frappe Hijri project.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Frappe Hijri VERSION\n"
+"Report-Msgid-Bugs-To: bahnasyassem@gmail.com\n"
+"POT-Creation-Date: 2026-12-19 02:54+0307\n"
+"PO-Revision-Date: 2026-12-19 02:57+0307\n"
+"Last-Translator: bahnasyassem@gmail.com\n"
+"Language: ar\n"
+"Language-Team: bahnasyassem@gmail.com\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=0 && n%100<=2 ? 4 : 5);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#. Name of a role
+#: frappe_hijri/frappe_hijri/doctype/hijri_settings/hijri_settings.json:58
+msgid "Administrator"
+msgstr "المسؤول"
+
+#: frappe_hijri/public/js/ui/filters/hijri_filter_patch.js:65
+msgid "After"
+msgstr "بعد"
+
+#: frappe_hijri/public/js/ui/filters/hijri_filter_patch.js:64
+msgid "Before"
+msgstr "قبل"
+
+#. Label of the date_defaults_section (Section Break) field in DocType 'Hijri
+#. Settings'
+#: frappe_hijri/frappe_hijri/doctype/hijri_settings/hijri_settings.json:16
+msgid "Date Defaults"
+msgstr "التواريخ الافتراضية"
+
+#. Label of the date_format (Select) field in DocType 'Hijri Settings'
+#: frappe_hijri/frappe_hijri/doctype/hijri_settings/hijri_settings.json:23
+msgid "Date Format"
+msgstr "تنسيق التاريخ"
+
+#: frappe_hijri/api/hijri.py:48
+msgid "Date is required."
+msgstr "التاريخ مطلوب."
+
+#: frappe_hijri/api/hijri.py:108
+msgid "Either 'date' or 'year/month/day' is required."
+msgstr "يلزم تحديد 'date' أو 'year/month/day'."
+
+#: frappe_hijri/public/js/controls/hijri_picker.js:228
+msgid "Fr"
+msgstr "ج"
+
+#. Title of a Sidebar
+#: frappe_hijri/frappe_hijri/sidebar/hijri/hijri.json:32
+msgid "Hijri"
+msgstr "هجري"
+
+#: frappe_hijri/utils/date_utils.py:47
+msgid "Hijri Date"
+msgstr "التاريخ الهجري"
+
+#: frappe_hijri/public/js/controls/hijri_date.js:145
+#, python-brace-format
+msgid "Hijri Date must be in format: {0}"
+msgstr "يجب أن يكون التاريخ الهجري بالتنسيق: {0}"
+
+#. Name of a DocType
+#. Label of a Sidebar Item
+#: frappe_hijri/frappe_hijri/doctype/hijri_settings/hijri_settings.json:39
+#: frappe_hijri/frappe_hijri/sidebar/hijri/hijri.json:18
+msgid "Hijri Settings"
+msgstr "إعدادات التقويم الهجري"
+
+#: frappe_hijri/api/hijri.py:77
+msgid "Invalid Gregorian Date"
+msgstr "تاريخ ميلادي غير صالح"
+
+#: frappe_hijri/api/hijri.py:117 frappe_hijri/api/hijri.py:126
+#: frappe_hijri/api/hijri.py:150 frappe_hijri/api/hijri.py:156
+#: frappe_hijri/utils/date_utils.py:56 frappe_hijri/utils/date_utils.py:64
+#: frappe_hijri/utils/date_utils.py:75
+msgid "Invalid Hijri Date"
+msgstr "تاريخ هجري غير صالح"
+
+#: frappe_hijri/api/hijri.py:54
+#, python-brace-format
+msgid "Invalid date format: {0}. Expected YYYY-MM-DD."
+msgstr "تنسيق التاريخ غير صالح: {0}. التنسيق المتوقع YYYY-MM-DD."
+
+#: frappe_hijri/api/hijri.py:109
+msgid "Missing Parameters"
+msgstr "معاملات ناقصة"
+
+#: frappe_hijri/public/js/controls/hijri_picker.js:224
+msgid "Mo"
+msgstr "ن"
+
+#: frappe_hijri/public/js/ui/filters/hijri_filter_patch.js:67
+msgid "On or After"
+msgstr "في أو بعد"
+
+#: frappe_hijri/public/js/ui/filters/hijri_filter_patch.js:66
+msgid "On or Before"
+msgstr "في أو قبل"
+
+#: frappe_hijri/public/js/controls/hijri_picker.js:229
+msgid "Sa"
+msgstr "س"
+
+#: frappe_hijri/public/js/controls/hijri_picker.js:223
+msgid "Su"
+msgstr "ح"
+
+#. Name of a role
+#: frappe_hijri/frappe_hijri/doctype/hijri_settings/hijri_settings.json:48
+msgid "System Manager"
+msgstr "مدير النظام"
+
+#: frappe_hijri/public/js/controls/hijri_picker.js:227
+msgid "Th"
+msgstr "خ"
+
+#: frappe_hijri/public/js/controls/hijri_date.js:26
+#: frappe_hijri/public/js/controls/hijri_date_range.js:35
+#: frappe_hijri/public/js/controls/hijri_picker.js:39
+msgid "Today"
+msgstr "اليوم"
+
+#: frappe_hijri/public/js/controls/hijri_picker.js:225
+msgid "Tu"
+msgstr "ث"
+
+#: frappe_hijri/public/js/controls/hijri_picker.js:226
+msgid "We"
+msgstr "ر"
+
+#. Option for the 'Date Format' (Select) field in DocType 'Hijri Settings'
+#: frappe_hijri/frappe_hijri/doctype/hijri_settings/hijri_settings.json:24
+msgid "dd-mm-yyyy"
+msgstr ""
+
+#. Option for the 'Date Format' (Select) field in DocType 'Hijri Settings'
+#: frappe_hijri/frappe_hijri/doctype/hijri_settings/hijri_settings.json:24
+msgid "dd.mm.yyyy"
+msgstr ""
+
+#. Option for the 'Date Format' (Select) field in DocType 'Hijri Settings'
+#: frappe_hijri/frappe_hijri/doctype/hijri_settings/hijri_settings.json:24
+msgid "dd/mm/yyyy"
+msgstr ""
+
+#. Option for the 'Date Format' (Select) field in DocType 'Hijri Settings'
+#: frappe_hijri/frappe_hijri/doctype/hijri_settings/hijri_settings.json:24
+msgid "mm-dd-yyyy"
+msgstr ""
+
+#. Option for the 'Date Format' (Select) field in DocType 'Hijri Settings'
+#: frappe_hijri/frappe_hijri/doctype/hijri_settings/hijri_settings.json:24
+msgid "mm/dd/yyyy"
+msgstr ""
+
+#: frappe_hijri/public/js/controls/hijri_date_range.js:30
+msgid "to"
+msgstr "إلى"
+
+#: frappe_hijri/api/hijri.py:149
+msgid "year and month must be integers."
+msgstr "يجب أن تكون السنة والشهر أعدادًا صحيحة."
+
+#: frappe_hijri/api/hijri.py:116
+msgid "year, month, and day must be integers."
+msgstr "يجب أن تكون السنة والشهر واليوم أعدادًا صحيحة."
+
+#. Option for the 'Date Format' (Select) field in DocType 'Hijri Settings'
+#: frappe_hijri/frappe_hijri/doctype/hijri_settings/hijri_settings.json:24
+msgid "yyyy-mm-dd"
+msgstr ""
+
+#: frappe_hijri/public/js/controls/hijri_date.js:155
+#, python-brace-format
+msgid "{0} has only {1} days in Hijri month {2}"
+msgstr "الشهر الهجري {2} من عام {0} لا يتجاوز {1} يومًا"
+
+#: frappe_hijri/public/js/controls/hijri_date_range.js:109
+#: frappe_hijri/public/js/controls/hijri_date_range.js:127
+#, python-brace-format
+msgid "{0} to {1}"
+msgstr "{0} إلى {1}"
+
+#: frappe_hijri/utils/date_utils.py:72
+#, python-brace-format
+msgid "{0}: day {1} is out of range — Hijri month {2}/{3} has only {4} days."
+msgstr "{0}: اليوم {1} خارج النطاق، فالشهر الهجري {2}/{3} لا يتجاوز {4} يومًا."
+
+#: frappe_hijri/utils/date_utils.py:55
+#, python-brace-format
+msgid "{0}: invalid Hijri date {1!r}. Expected YYYY-MM-DD."
+msgstr "{0}: تاريخ هجري غير صالح {1!r}. التنسيق المتوقع YYYY-MM-DD."
+
+#: frappe_hijri/utils/date_utils.py:63
+#, python-brace-format
+msgid "{0}: month must be 1-12, got {1}."
+msgstr "{0}: يجب أن يكون الشهر من 1 إلى 12، والقيمة المُدخلة {1}."

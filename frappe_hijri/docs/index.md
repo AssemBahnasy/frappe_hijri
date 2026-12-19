@@ -7,6 +7,7 @@ Technical reference for contributors and integrators. For installation and usage
 - [Architecture](architecture.md) — Integration layers and execution timeline
 - [File Map](file-map.md) — Complete source tree
 - [Configuration](configuration.md) — Hijri Settings, date format pipeline
+- [Translations](translations.md) — `locale/main.pot`, `locale/ar.po` and how to update them
 
 ### Python
 
