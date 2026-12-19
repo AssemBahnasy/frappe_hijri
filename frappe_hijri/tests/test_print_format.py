@@ -44,5 +44,15 @@ class TestHijriPrintFormat(IntegrationTestCase):
 		self.assertEqual(frappe.format_value("1448-07-09", HIJRI_FIELD), "09/07/1448")
 		self.assertEqual(frappe.format_value(None, HIJRI_FIELD), "")
 
+	def test_unsaved_settings_use_the_doctype_default(self):
+		frappe.db.savepoint("unsaved_settings")
+		try:
+			frappe.db.delete("Singles", {"doctype": "Hijri Settings", "field": "date_format"})
+			frappe.db.value_cache.pop("Hijri Settings", None)
+			self.assertEqual(frappe.format_value("1448-07-09", HIJRI_FIELD), "09-07-1448")
+		finally:
+			frappe.db.rollback(save_point="unsaved_settings")
+			frappe.db.value_cache.pop("Hijri Settings", None)
+
 	def test_other_fieldtypes_are_unchanged(self):
 		self.assertEqual(frappe.format_value("2026-12-18", {"fieldtype": "Date"}), formatdate("2026-12-18"))

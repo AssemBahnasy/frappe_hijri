@@ -5,7 +5,7 @@ Dates are stored as `YYYY-MM-DD` and shown in the format set in Hijri Settings
 
 ## `getDateFormat() → string`
 
-Returns `frappe.boot.hijri_date_format` (set by `extend_bootinfo`). Falls back to `"yyyy-mm-dd"`.
+Returns `frappe.boot.hijri_date_format` (set by `extend_bootinfo`). Falls back to `"dd-mm-yyyy"`, the Hijri Settings `date_format` default, when boot info is missing.
 
 ## `formatHijriDate(value) → string`
 

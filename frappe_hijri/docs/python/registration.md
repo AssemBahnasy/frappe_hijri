@@ -84,4 +84,4 @@ Called by the `before_app_install` hook during `bench install-app`. Ignores `app
 
 ## `get_hijri_date_format()`
 
-Reads `date_format` from Hijri Settings (Single DocType). Returns `"yyyy-mm-dd"` as default. Used by `boot.py`.
+Reads `date_format` from Hijri Settings (Single DocType). While the settings were never saved, returns the field's default from the DocType (`dd-mm-yyyy`), so the server and the browser agree on a new site. Used by `boot.py` and `format_hijri_date()`.

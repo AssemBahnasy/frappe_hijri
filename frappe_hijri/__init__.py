@@ -160,10 +160,10 @@ def ensure_hijri_type_map_for_install(app_name):
 	register_hijri_date_type_map()
 
 
-def get_hijri_date_format():
-	"""Return the configured Hijri date format, defaulting to yyyy-mm-dd."""
+def get_hijri_date_format() -> str:
+	"""Return the Hijri Settings date format, or that field's default while the settings were never saved."""
 	try:
 		fmt = frappe.db.get_single_value("Hijri Settings", "date_format")
 	except Exception:
 		fmt = None
-	return fmt or "yyyy-mm-dd"
+	return fmt or frappe.get_meta("Hijri Settings").get_field("date_format").default

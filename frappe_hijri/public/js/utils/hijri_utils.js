@@ -267,10 +267,10 @@ window.frappe_hijri.hijri = (function () {
 
 	/**
 	 * Get the configured Hijri date format (e.g. "dd-mm-yyyy").
-	 * Falls back to "yyyy-mm-dd" if boot info is not available.
+	 * Falls back to the Hijri Settings date_format default if boot info is not available.
 	 */
 	function getDateFormat() {
-		return (frappe.boot && frappe.boot.hijri_date_format) || "yyyy-mm-dd";
+		return (frappe.boot && frappe.boot.hijri_date_format) || "dd-mm-yyyy";
 	}
 
 	/**

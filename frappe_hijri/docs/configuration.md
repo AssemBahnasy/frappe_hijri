@@ -7,9 +7,9 @@
 
 | Field | Type | Options | Default |
 |-------|------|---------|---------|
-| `date_format` | Select | `yyyy-mm-dd`, `dd-mm-yyyy`, `dd/mm/yyyy`, `dd.mm.yyyy`, `mm/dd/yyyy`, `mm-dd-yyyy` | `yyyy-mm-dd` |
+| `date_format` | Select | `yyyy-mm-dd`, `dd-mm-yyyy`, `dd/mm/yyyy`, `dd.mm.yyyy`, `mm/dd/yyyy`, `mm-dd-yyyy` | `dd-mm-yyyy` |
 
-After saving, refresh the page to apply the new format.
+After saving, refresh the page to apply the new format. Until the settings are first saved, `get_hijri_date_format()` returns the field's default from the DocType, so the server and the browser show `dd-mm-yyyy` on a new site.
 
 ---
 
