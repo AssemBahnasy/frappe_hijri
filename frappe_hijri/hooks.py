@@ -20,6 +20,8 @@ add_to_apps_screen = [
 		"logo": "/assets/frappe_hijri/icons/desktop_icons/solid/hijri.svg",
 		"title": "Hijri",
 		"route": "/desk/hijri-settings",
+		# A website user has no desk: without this they are sent there after signing in
+		"has_permission": "frappe.permissions.is_system_user",
 	}
 ]
 
